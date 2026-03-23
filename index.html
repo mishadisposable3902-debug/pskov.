@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПСКОВ: ЦИФРОВАЯ ЦИТАДЕЛЬ 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg: #010409;
+            --glass: rgba(13, 17, 23, 0.98);
+            --accent: #22d3ee;
+            --hero-red: #f43f5e;
+            --gold: #fbbf24;
+            --future: #a855f7;
+            --success: #10b981;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(34, 211, 238, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            background: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Manrope', sans-serif; 
+            line-height: 1.7; 
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 2000;
+            background: rgba(1, 4, 9, 0.9); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border); padding: 12px 0;
+        }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding: 0 15px; }
+        .nav-link {
+            text-decoration: none; color: var(--text-dim); font-size: 9px; font-weight: 800;
+            text-transform: uppercase; padding: 10px 15px; border-radius: 8px; border: 1px solid var(--border); white-space: nowrap;
+            transition: 0.3s;
+        }
+        .nav-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(34, 211, 238, 0.05); }
+
+        .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 160px 20px 80px; }
+        h1 { font-size: clamp(40px, 10vw, 90px); font-weight: 800; text-align: center; margin-bottom: 60px; letter-spacing: -4px; line-height: 0.9; color: #fff; }
+        
+        section { margin-bottom: 150px; }
+        .label { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 6px; text-transform: uppercase; margin-bottom: 50px; display: block; text-align: center; opacity: 0.8; }
+
+        .card { background: var(--glass); border: 1px solid var(--border); border-radius: 40px; padding: clamp(30px, 6vw, 65px); position: relative; overflow: hidden; }
+        .card h2 { color: var(--accent); margin-bottom: 30px; font-size: clamp(24px, 4vw, 36px); font-weight: 800; border-left: 8px solid var(--accent); padding-left: 25px; }
+        .card p { color: var(--text-dim); margin-bottom: 25px; font-size: 18px; text-align: justify; hyphens: auto; }
+
+        /* ТАЙМЛАЙНЫ */
+        .timeline { position: relative; border-left: 3px solid var(--accent); margin: 50px 10px; padding-left: 45px; }
+        .time-item { position: relative; margin-bottom: 70px; }
+        .time-item::before {
+            content: ''; position: absolute; left: -60px; top: 5px; width: 28px; height: 28px; 
+            background: var(--bg); border: 6px solid var(--accent); border-radius: 50%; box-shadow: 0 0 20px var(--accent);
+        }
+        .t-date { font-family: 'JetBrains Mono'; color: var(--accent); font-weight: 800; font-size: 26px; display: block; margin-bottom: 10px; }
+        .t-desc { font-size: 18px; color: var(--text-dim); text-align: justify; }
+
+        /* РЕГИОНЫ: ГЛУБОКОЕ ОПИСАНИЕ */
+        .region-grid { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        .region-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 30px; padding: 40px; }
+        .region-card h4 { color: var(--gold); font-size: 26px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .region-info { color: var(--text-dim); font-size: 16px; margin-bottom: 25px; text-align: justify; }
+        .sub-timeline { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-family: 'JetBrains Mono'; font-size: 14px; color: var(--accent); }
+        .sub-event { margin-bottom: 8px; display: flex; gap: 15px; }
+        .sub-event b { color: var(--gold); min-width: 60px; }
+
+        /* 6 РОТА */
+        .memorial { border: 4px solid var(--hero-red); border-radius: 50px; padding: clamp(30px, 7vw, 70px); background: linear-gradient(180deg, #1d0808 0%, #010409 100%); }
+        .hero-entry { border-left: 5px solid var(--hero-red); background: rgba(244, 63, 94, 0.04); padding: 25px; margin-bottom: 20px; border-radius: 0 25px 25px 0; }
+        .hero-meta { color: var(--hero-red); font-family: 'JetBrains Mono'; font-weight: 800; font-size: 14px; margin-bottom: 8px; text-transform: uppercase; }
+        .hero-name { font-size: 22px; font-weight: 800; color: #fff; display: block; margin-bottom: 10px; }
+
+        /* ВИКТОРИНА */
+        #quiz-container { text-align: center; }
+        .prog-text { font-family: 'JetBrains Mono'; color: var(--accent); font-size: 16px; margin-bottom: 20px; font-weight: 700; }
+        .quiz-opt { width: 100%; padding: 18px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: #fff; border-radius: 15px; margin-bottom: 12px; cursor: pointer; font-size: 17px; font-weight: 600; transition: 0.3s; }
+        .quiz-opt:hover { background: var(--accent); color: #000; border-color: var(--accent); transform: translateY(-2px); }
+
+        footer { text-align: center; padding: 120px 20px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 15px; line-height: 2; }
+        b { color: #fff; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="#legend" class="nav-link">Ольга и Игорь</a>
+        <a href="#rulers" class="nav-link">Правители</a>
+        <a href="#battles" class="nav-link">Битвы</a>
+        <a href="#power" class="nav-link">Скобари</a>
+        <a href="#now" class="nav-link">Псков 2026</a>
+        <a href="#regions" class="nav-link">Регионы</a>
+        <a href="#6rota" class="nav-link">6 Рота</a>
+        <a href="#future" class="nav-link">2050</a>
+        <a href="#quiz" class="nav-link">Экзамен</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>ПСКОВСКИЙ<br>АРХИВ ВРЕМЕНИ</h1>
+
+    <section id="legend">
+        <span class="label">Архив 01 // Начало Руси</span>
+        <div class="card">
+            <h2>Ольга и Игорь: Сакральный союз</h2>
+            <p>903 год стал точкой отсчета величия Пскова. На живописном берегу реки Великой, в Выбутах, князь Игорь Рюрикович встретил простую перевозчицу Ольгу. Её мудрость и достоинство настолько поразили князя, что он сделал её своей женой. Ольга стала величайшей правительницей, первой христианкой на престоле и основательницей Троицкого собора. Именно её «псковский характер» заложил основы государственности, которые мы храним и по сей день.</p>
+        </div>
+    </section>
+
+    <section id="rulers">
+        <span class="label">Архив 02 // Золотой Пантеон</span>
+        <div class="card">
+            <h3 style="color:var(--gold); font-size: 28px; margin-bottom: 10px;">Княгиня Ольга (Святая)</h3>
+            <p>Реформатор, введший налоги и погосты. Псков для неё был духовным домом, который она превратила в неприступную крепость веры.</p>
+            <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:30px 0;">
+            <h3 style="color:var(--gold); font-size: 28px; margin-bottom: 10px;">Довмонт-Тимофей (1266-1299)</h3>
+            <p>Литовский князь, ставший истинным псковичом. Он защищал город 33 года, не проиграв ни одной битвы. Построил Довмонтов город — уникальный комплекс из храмов и башен.</p>
+            <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:30px 0;">
+            <h3 style="color:var(--gold); font-size: 28px; margin-bottom: 10px;">Всеволод-Гавриил</h3>
+            <p>Первый князь, канонизированный Псковом. Его правление стало эпохой расцвета каменного строительства и самобытной культуры.</p>
+            <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:30px 0;">
+            <h3 style="color:var(--gold); font-size: 28px; margin-bottom: 10px;">Ордин-Нащокин</h3>
+            <p>Гений дипломатии XVII века. Создал Новоторговый устав и проект местного самоуправления, опередив время на сотни лет.</p>
+        </div>
+    </section>
+
+    <section id="battles">
+        <span class="label">Архив 03 // Линия Ратной Славы</span>
+        <div class="timeline">
+            <div class="time-item">
+                <span class="t-date">1242</span>
+                <p class="t-desc"><b>Ледовое побоище:</b> Александр Невский на Чудском озере остановил экспансию Ливонского ордена. Псков был навсегда утвержден как западный щит России.</p>
+            </div>
+            <div class="time-item">
+                <span class="t-date">1581 — 1582</span>
+                <p class="t-desc"><b>Оборона от Батория:</b> 30 безуспешных штурмов 50-тысячной польской армии. Подвиг псковичей спас страну от потери независимости в Ливонской войне.</p>
+            </div>
+            <div class="time-item">
+                <span class="t-date">1615</span>
+                <p class="t-desc"><b>Осада Густава Адольфа:</b> Шведский король встретил под Псковом такое сопротивление, что был вынужден признать поражение и отступить.</p>
+            </div>
+            <div class="time-item">
+                <span class="t-date">1944</span>
+                <p class="t-desc"><b>Освобождение Пскова:</b> Героический взлом оборонительного вала «Пантера». Псков вновь обрел свободу после трех лет оккупации.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="power">
+        <span class="label">Архив 04 // Технологии и Дух Скобарей</span>
+        <div class="card">
+            <h2>Кто такие Скобари?</h2>
+            <p>Псковская земля всегда славилась кузнецами. По легенде, император Петр I не смог разогнуть скобу, выкованную псковским мастером. «Ох и скобари же вы!» — в сердцах воскликнул царь. С тех пор это прозвище стало символом несгибаемой воли, физической мощи и верности делу.</p>
+            <p><b>Судная Грамота:</b> Это был первый «Гражданский кодекс» Руси. Он защищал частную собственность, права женщин и детей, устанавливал честный суд. Это свидетельство высочайшего уровня правосознания псковичей.</p>
+            <p><b>Крепостное зодчество:</b> Псковские мастера использовали местный известняк и секретный раствор. Их стены «пружинили» при ударах ядер, делая крепость практически вечной.</p>
+        </div>
+    </section>
+
+    <section id="now">
+        <span class="label">Архив 05 // Псков Сейчас (2026)</span>
+        <div class="card" style="border-color: var(--success); background: rgba(16, 185, 129, 0.05);">
+            <h2 style="color: var(--success);">Региональный Прогресс</h2>
+            <p>Сегодня Псковская область — это территория инноваций. В 2026 году ключевыми достижениями стали:</p>
+            <p><b>Промышленность:</b> Запуск Экотехнопарка по переработке ТКО (инвестиции более 4 млрд руб.) и полная загрузка мощностей завода «Титан-Полимер» в Моглино.</p>
+            <p><b>Образование:</b> ПсковГУ стал центром компетенций по информационной безопасности Северо-Запада, открыв международный ИТ-кампус для молодых инженеров.</p>
+            <p><b>Туризм:</b> Псков входит в ТОП-5 самых комфортных малых городов России благодаря масштабной реконструкции набережных и Крома.</p>
+        </div>
+    </section>
+
+    <section id="regions">
+        <span class="label">Архив 06 // Атлас Региона</span>
+        <div class="region-grid">
+            <div class="region-card">
+                <h4>Великие Луки</h4>
+                <p class="region-info">Южная столица области, центр электротехнической промышленности и мирового воздухоплавания. Город-щит, выдержавший страшные испытания в годы войны.</p>
+                <div class="sub-timeline">
+                    <div class="sub-event"><b>1166</b>Первое упоминание в летописи</div>
+                    <div class="sub-event"><b>1943</b>Героическое освобождение («Малый Сталинград»)</div>
+                </div>
+            </div>
+            <div class="region-card">
+                <h4>Остров</h4>
+                <p class="region-info">Старинный город-крепость. Славится единственными в России сохранившимися цепными мостами середины XIX века, ставшими шедевром мировой инженерии.</p>
+                <div class="sub-timeline">
+                    <div class="sub-event"><b>1341</b>Постройка каменной крепости</div>
+                    <div class="sub-event"><b>1853</b>Торжественное открытие Цепных мостов</div>
+                </div>
+            </div>
+            <div class="region-card">
+                <h4>Печоры</h4>
+                <p class="region-info">Город вырос вокруг Псково-Печерского монастыря. Это уникальное место, где церковная служба не прерывалась ни на день за всю его 550-летнюю историю.</p>
+                <div class="sub-timeline">
+                    <div class="sub-event"><b>1473</b>Освящение пещерного храма</div>
+                    <div class="sub-event"><b>1581</b>Оборона монастыря от войск Стефана Батория</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="6rota">
+        <span class="label">Архив 07 // Бессмертная 6 Рота</span>
+        <div class="memorial">
+            <h2 style="color:var(--hero-red); text-align:center; margin-bottom:30px;">ВЫСОТА 776</h2>
+            <div class="hero-entry">
+                <span class="hero-meta">1976 — 2000</span>
+                <span class="hero-name">Олег Ермаков (Гв. Лейтенант)</span>
+                <p>Получив ранение, прикрывал отход своих товарищей до последнего патрона. Герой России посмертно.</p>
+            </div>
+            <div class="hero-entry">
+                <span class="hero-meta">1964 — 2000</span>
+                <span class="hero-name">Марк Евтюхин (Гв. Подполковник)</span>
+                <p>Командир, чей голос в эфире стал легендой: «Вызываю огонь на себя!». Спас честь десанта.</p>
+            </div>
+            <div class="hero-entry">
+                <span class="hero-meta">1963 — 2000</span>
+                <span class="hero-name">Александр Доставалов (Гв. Майор)</span>
+                <p>Прорвался на помощь роте с горсткой бойцов, отказавшись бросать братьев в беде.</p>
+            </div>
+            <div class="hero-entry">
+                <span class="hero-meta">1965 — 2000</span>
+                <span class="hero-name">Сергей Молодов (Гв. Майор)</span>
+                <p>Первым принял бой с превосходящими силами террористов, организовав круговую оборону.</p>
+            </div>
+            <div class="hero-entry">
+                <span class="hero-meta">1981 — 2000</span>
+                <span class="hero-name">Александр Гердт (Гв. Рядовой)</span>
+                <p>Пулеметчик, чье упорство не дало врагу быстро занять высоту. Погиб на посту.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="future">
+        <span class="label">Архив 08 // Псков 2050: Реальность</span>
+        <div class="card" style="border-color: var(--future); background: rgba(168, 85, 247, 0.05);">
+            <h2 style="color: var(--future);">Город-Инновация</h2>
+            <p>К 2050 году Псков превратится в **Зеленую Цифровую Республику**. Это не фантастика, а результат текущих стратегий:</p>
+            <p><b>Энергия:</b> Регион перейдет на водородное топливо и умные сети распределения ресурсов. <b>Логистика:</b> Псков станет главным хабом для беспилотных грузоперевозок «Север — Юг». <b>Культура:</b> Стены Крома защитит система ИИ-мониторинга микроклимата, сохраняя камни для потомков еще на тысячу лет.</p>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <span class="label">Архив 09 // Финальный Экзамен</span>
+        <div class="card" id="quiz-container">
+            <div class="prog-text" id="p-text">Вопрос 1 из 15</div>
+            <h3 id="q-text" style="margin-bottom:30px;">Готовы подтвердить квалификацию?</h3>
+            <div id="q-options">
+                <button onclick="start()" style="width:100%; padding:25px; background:var(--accent); color:#000; border:none; border-radius:20px; font-weight:800; cursor:pointer; font-size: 20px;">НАЧАТЬ</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    Администратор цифрового архива:<br>
+    Инженер ИБ <b>Жолудь Дмитрий Александрович</b><br>
+    Псковский Государственный Университет (ПсковГУ) // 2026
+</footer>
+
+<script>
+    const db = [
+        {q: "В каком году Псков впервые упомянут?", a: ["862", "903", "1147"], c: 1},
+        {q: "Почему псковичей зовут 'скобарями'?", a: ["Из-за скота", "Из-за скобы Петра I", "Это фамилия"], c: 1},
+        {q: "Как звали жену князя Игоря?", a: ["Елена", "Ольга", "Мария"], c: 1},
+        {q: "Сколько лет правил Псковом Довмонт?", a: ["10", "33", "50"], c: 1},
+        {q: "Какой город — столица воздухоплавания?", a: ["Псков", "Великие Луки", "Остров"], c: 1},
+        {q: "Кто вызвал огонь на себя в 6-й роте?", a: ["Ермаков", "Евтюхин", "Доставалов"], c: 1},
+        {q: "В каком городе стоят цепные мосты?", a: ["Гдов", "Остров", "Порхов"], c: 1},
+        {q: "На какой реке стоит город Псков?", a: ["Ловать", "Великая", "Днепр"], c: 1},
+        {q: "Первый гражданский кодекс Пскова?", a: ["Судная грамота", "Устав", "Правда"], c: 0},
+        {q: "Сколько десантников 6-й роты выжило?", a: ["0", "6", "12"], c: 1},
+        {q: "Что такое 'Моглино'?", a: ["Озеро", "Экономическая Зона", "Музей"], c: 1},
+        {q: "В каком году основаны Великие Луки?", a: ["1166", "1239", "1341"], c: 0},
+        {q: "В каком году Псков освободили?", a: ["1941", "1944", "1945"], c: 1},
+        {q: "Где было Ледовое побоище?", a: ["Ильмень", "Чудское озеро", "Ладога"], c: 1},
+        {q: "В каком году Псков вошел в Москву?", a: ["1510", "1380", "1700"], c: 0}
+    ];
+    let cur = 0;
+    function start() { render(); }
+    function render() {
+        const o = document.getElementById('q-options');
+        const t = document.getElementById('q-text');
+        const p = document.getElementById('p-text');
+        if(cur >= db.length) {
+            p.innerText = "ФИНАЛ";
+            t.innerText = "Поздравляю! Вы — Эксперт Псковской Истории.";
+            o.innerHTML = '<button onclick="location.reload()" class="quiz-opt" style="background:#fff; color:#000;">ЗАНОВО</button>';
+            return;
+        }
+        p.innerText = "Вопрос " + (cur + 1) + " из " + db.length;
+        t.innerText = db[cur].q;
+        o.innerHTML = '';
+        db[cur].a.forEach((v, i) => {
+            const b = document.createElement('button');
+            b.className = "quiz-opt";
+            b.innerText = v;
+            b.onclick = () => { cur++; render(); };
+            o.appendChild(b);
+        });
+    }
+</script>
+</body>
+</html>
